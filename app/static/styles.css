@@ -1,0 +1,375 @@
+:root {
+    --bg: #d5f59f;
+    --panel: rgba(255, 252, 244, 0.92);
+    --ink: #2f3523;
+    --muted: #5e6951;
+    --accent: #4d73c9;
+    --accent-soft: rgba(77, 115, 201, 0.14);
+    --line: rgba(47, 53, 35, 0.12);
+    --road: #edd98c;
+    --shadow: 0 18px 40px rgba(47, 53, 35, 0.12);
+    font-family: "Trebuchet MS", "PingFang SC", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.35), transparent 18%),
+        linear-gradient(180deg, #c8fb77 0%, #cdf391 45%, #edf4dc 100%);
+}
+
+.page {
+    width: min(1320px, calc(100% - 28px));
+    margin: 0 auto;
+    padding: 20px 0 48px;
+}
+
+.world-page {
+    padding-top: 18px;
+}
+
+.world-hero,
+.world-layout,
+.console-grid,
+.form-grid,
+.metric-grid,
+.role-grid {
+    display: grid;
+    gap: 18px;
+}
+
+.world-hero {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: start;
+    margin-bottom: 20px;
+}
+
+.world-layout {
+    grid-template-columns: 1.25fr 0.75fr;
+    align-items: start;
+    margin-bottom: 20px;
+}
+
+.panel,
+.hero-panel,
+.zone-card {
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+}
+
+.panel,
+.hero-panel {
+    background: var(--panel);
+    padding: 22px;
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+h1,
+h2,
+h3,
+p,
+pre {
+    margin-top: 0;
+}
+
+.lead {
+    max-width: 60ch;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.hero-badges,
+.pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.hero-badges span,
+.pill-row span,
+.product-head span {
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    font-size: 13px;
+}
+
+textarea,
+input,
+button {
+    width: 100%;
+    font: inherit;
+    border-radius: 16px;
+}
+
+textarea,
+input {
+    border: 1px solid var(--line);
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.92);
+}
+
+textarea {
+    min-height: 132px;
+    margin: 14px 0 12px;
+    resize: vertical;
+}
+
+button,
+.merchant-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    padding: 14px 18px;
+    background: linear-gradient(180deg, #4d73c9, #395da9);
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+button:hover,
+.merchant-link:hover {
+    transform: translateY(-1px);
+    opacity: 0.95;
+}
+
+pre {
+    min-height: 120px;
+    margin-bottom: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    border-radius: 18px;
+    padding: 16px;
+    background: rgba(234, 241, 252, 0.55);
+    border: 1px dashed rgba(77, 115, 201, 0.26);
+}
+
+.panel-heading,
+.product-head {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.metric-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+
+.metric-grid article {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 16px;
+}
+
+.metric-grid span {
+    display: block;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.metric-grid strong {
+    font-size: 30px;
+}
+
+.role-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.role-btn.active {
+    background: linear-gradient(180deg, #2f3523, #46523a);
+}
+
+.world-map {
+    position: relative;
+    min-height: 760px;
+    border-radius: 32px;
+    overflow: hidden;
+    border: 2px solid rgba(68, 108, 57, 0.28);
+    background:
+        radial-gradient(circle at 7% 8%, rgba(102, 149, 70, 0.95) 0 2px, transparent 3px),
+        radial-gradient(circle at 17% 11%, rgba(102, 149, 70, 0.95) 0 2px, transparent 3px),
+        radial-gradient(circle at 86% 14%, rgba(102, 149, 70, 0.95) 0 2px, transparent 3px),
+        linear-gradient(180deg, rgba(193, 244, 104, 0.98), rgba(176, 230, 98, 0.98));
+    background-size: 120px 120px, 150px 150px, 160px 160px, auto;
+}
+
+.world-map::before,
+.world-map::after {
+    content: "";
+    position: absolute;
+    border-radius: 999px;
+    background:
+        radial-gradient(circle, rgba(82, 128, 51, 0.9) 0 32%, transparent 34%);
+    background-size: 24px 24px;
+    opacity: 0.85;
+}
+
+.world-map::before {
+    inset: 0 auto auto 0;
+    width: 260px;
+    height: 220px;
+}
+
+.world-map::after {
+    right: 0;
+    bottom: 0;
+    width: 280px;
+    height: 240px;
+}
+
+.map-road {
+    position: absolute;
+    background: var(--road);
+    box-shadow: inset 0 0 0 3px rgba(219, 191, 105, 0.25);
+}
+
+.horizontal {
+    height: 46px;
+    left: 7%;
+    right: 7%;
+}
+
+.vertical {
+    width: 42px;
+    top: 10%;
+    bottom: 14%;
+}
+
+.road-a { top: 31%; }
+.road-b { top: 59%; }
+.road-c { right: 35%; }
+
+.zone-card {
+    position: absolute;
+    width: 180px;
+    min-height: 120px;
+    padding: 18px;
+    color: white;
+    background:
+        linear-gradient(180deg, rgba(86, 93, 99, 0.82), rgba(112, 120, 125, 0.88)),
+        repeating-linear-gradient(90deg, transparent, transparent 6px, rgba(255, 255, 255, 0.04) 6px, rgba(255, 255, 255, 0.04) 12px);
+}
+
+.zone-card span {
+    display: block;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+.zone-card small {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.zone-platform { top: 7%; left: 39%; width: 200px; }
+.zone-community { top: 12%; left: 10%; }
+.zone-market { top: 14%; right: 10%; }
+.zone-supermarket { top: 40%; left: 28%; width: 210px; }
+.zone-convenience { top: 44%; right: 21%; }
+.zone-store { bottom: 19%; left: 12%; width: 210px; }
+.zone-supplier { bottom: 11%; left: 42%; width: 190px; }
+.zone-logistics { bottom: 11%; right: 9%; width: 210px; }
+.zone-payment { top: 66%; left: 44%; width: 190px; }
+
+.world-sidebar,
+.product-list {
+    display: grid;
+    gap: 16px;
+}
+
+.product-item {
+    padding: 16px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.74);
+    border: 1px solid var(--line);
+}
+
+.product-item p,
+.sub-copy {
+    color: var(--muted);
+    line-height: 1.65;
+}
+
+.sub-copy {
+    font-size: 14px;
+}
+
+.order-panel {
+    margin-top: 4px;
+}
+
+.form-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    margin-bottom: 16px;
+}
+
+.console-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 20px 0;
+}
+
+.top-panel {
+    margin-bottom: 20px;
+}
+
+@media (max-width: 1080px) {
+    .world-hero,
+    .world-layout,
+    .console-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .world-map {
+        min-height: 720px;
+    }
+}
+
+@media (max-width: 720px) {
+    .page {
+        width: min(100% - 20px, 1320px);
+    }
+
+    .world-map {
+        min-height: 1040px;
+    }
+
+    .zone-card {
+        width: 160px;
+    }
+
+    .zone-platform { left: 34%; }
+    .zone-market { right: 5%; }
+    .zone-supermarket { left: 10%; top: 35%; }
+    .zone-convenience { right: 6%; top: 43%; }
+    .zone-store { left: 8%; bottom: 26%; }
+    .zone-payment { left: 26%; top: 74%; }
+
+    .panel-heading,
+    .product-head {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

@@ -1,0 +1,32 @@
+[project]
+name = "pydantic-ai-commerce-world"
+version = "0.1.0"
+description = "A PydanticAI-powered ecommerce world with MCP, A2A and AG-UI protocols."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115.0",
+  "jinja2>=3.1.4",
+  "pydantic>=2.12.0",
+  "pydantic-ai-slim[mcp,a2a,ag-ui,openai]>=1.75.0",
+  "pydantic-settings>=2.4.0",
+  "python-dotenv>=1.0.1",
+  "uvicorn>=0.30.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx>=0.27.0",
+  "pytest>=8.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]

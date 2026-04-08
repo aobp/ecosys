@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merchant Console</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <main class="page">
+        <section class="panel top-panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">Merchant + Platform</p>
+                    <h1>商家与平台控制台</h1>
+                </div>
+                <a class="merchant-link" href="/">返回世界地图</a>
+            </div>
+            <div class="metric-grid">
+                <article><span>商品总数</span><strong>{{ overview.total_products }}</strong></article>
+                <article><span>待处理订单</span><strong>{{ overview.pending_orders }}</strong></article>
+                <article><span>低库存</span><strong>{{ overview.low_stock_count }}</strong></article>
+                <article><span>门店可履约</span><strong>{{ overview.store_ready_count }}</strong></article>
+                <article><span>供应预警</span><strong>{{ overview.supplier_alerts }}</strong></article>
+                <article><span>物流队列</span><strong>{{ overview.logistics_queue }}</strong></article>
+            </div>
+        </section>
+
+        <section class="console-grid">
+            <article class="panel">
+                <p class="eyebrow">Low Stock</p>
+                <h2>库存与补货关注</h2>
+                <pre>{{ overview.low_stock_products | tojson(indent=2) }}</pre>
+            </article>
+            <article class="panel">
+                <p class="eyebrow">Marketing</p>
+                <h2>营销 Agent</h2>
+                <button id="trigger-marketing">生成营销方案</button>
+                <pre id="marketing-result">等待触发...</pre>
+            </article>
+        </section>
+
+        <section class="panel">
+            <p class="eyebrow">Recent Plans</p>
+            <h2>最近活动计划</h2>
+            <pre>{{ campaigns | tojson(indent=2) }}</pre>
+        </section>
+    </main>
+    <script src="/static/app.js"></script>
+</body>
+</html>

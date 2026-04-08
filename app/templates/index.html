@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PydanticAI Commerce World</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <main class="page world-page">
+        <section class="world-hero">
+            <div>
+                <p class="eyebrow">PydanticAI Protocol Commerce World</p>
+                <h1>多角色电商世界地图</h1>
+                <p class="lead">
+                    用地图式界面把消费者、商家、支付商、平台、供应方、超市、便利店、线下门店和物流接单方放进同一个仿真环境，
+                    后端同时接入 MCP、A2A 和 AG-UI 入口。
+                </p>
+                <div class="hero-badges">
+                    <span>MCP 工具世界</span>
+                    <span>A2A 角色入口</span>
+                    <span>AG-UI 对话流</span>
+                    <span>供应 / 门店 / 物流闭环</span>
+                </div>
+            </div>
+            <div class="hero-panel">
+                <h2>角色入口</h2>
+                <div class="role-grid">
+                    <button class="role-btn" data-role="customer">消费者</button>
+                    <button class="role-btn" data-role="merchant">商家</button>
+                    <button class="role-btn" data-role="payment">支付商</button>
+                    <button class="role-btn" data-role="platform">平台</button>
+                </div>
+                <textarea id="chat-message" placeholder="例如：推荐适合社区通勤的商品，或者帮我看看物流链路"></textarea>
+                <button id="chat-send">发送给当前角色 Agent</button>
+                <pre id="chat-result">等待角色对话...</pre>
+            </div>
+        </section>
+
+        <section class="world-layout">
+            <div class="world-map">
+                <div class="map-road horizontal road-a"></div>
+                <div class="map-road horizontal road-b"></div>
+                <div class="map-road vertical road-c"></div>
+                <article class="zone-card zone-platform">
+                    <span>平台中枢</span>
+                    <small>规则、活动、协同</small>
+                </article>
+                <article class="zone-card zone-community">
+                    <span>社区小区</span>
+                    <small>家庭购买入口</small>
+                </article>
+                <article class="zone-card zone-market">
+                    <span>商家街区</span>
+                    <small>上架、营销、补货</small>
+                </article>
+                <article class="zone-card zone-supermarket">
+                    <span>超市</span>
+                    <small>家庭采购</small>
+                </article>
+                <article class="zone-card zone-convenience">
+                    <span>便利店</span>
+                    <small>即时履约</small>
+                </article>
+                <article class="zone-card zone-store">
+                    <span>线下门店</span>
+                    <small>店发 / 自提</small>
+                </article>
+                <article class="zone-card zone-supplier">
+                    <span>供应园区</span>
+                    <small>缺货补位</small>
+                </article>
+                <article class="zone-card zone-logistics">
+                    <span>物流港口</span>
+                    <small>接单 / 揽收 / 回传</small>
+                </article>
+                <article class="zone-card zone-payment">
+                    <span>支付关口</span>
+                    <small>支付确认 / 退款</small>
+                </article>
+            </div>
+
+            <aside class="world-sidebar">
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">World Metrics</p>
+                            <h2>世界概览</h2>
+                        </div>
+                        <a class="merchant-link" href="/merchant">商家控制台</a>
+                    </div>
+                    <div class="metric-grid">
+                        <article><span>区域</span><strong>{{ snapshot.metrics.zones }}</strong></article>
+                        <article><span>商品</span><strong>{{ snapshot.metrics.products }}</strong></article>
+                        <article><span>订单</span><strong>{{ snapshot.metrics.orders }}</strong></article>
+                        <article><span>活动</span><strong>{{ snapshot.metrics.campaigns }}</strong></article>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <p class="eyebrow">Products</p>
+                    <h2>商品与履约节点</h2>
+                    <div class="product-list">
+                        {% for product in snapshot.products %}
+                        <article class="product-item">
+                            <div class="product-head">
+                                <h3>{{ product.name }}</h3>
+                                <span>ID {{ product.id }}</span>
+                            </div>
+                            <p>{{ product.description }}</p>
+                            <div class="pill-row">
+                                <span>{{ product.category }}</span>
+                                <span>仓 {{ product.warehouse_stock }}</span>
+                                <span>店 {{ product.store_stock }}</span>
+                            </div>
+                            <div class="sub-copy">供应方：{{ product.supplier_name }} / 履约：{{ product.logistics_mode }}</div>
+                        </article>
+                        {% endfor %}
+                    </div>
+                </section>
+            </aside>
+        </section>
+
+        <section class="panel order-panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">Checkout</p>
+                    <h2>下单与支付链路</h2>
+                </div>
+            </div>
+            <div class="form-grid">
+                <input id="customer-name" placeholder="用户姓名" value="演示用户">
+                <input id="product-id" placeholder="商品 ID" value="101">
+                <input id="quantity" type="number" min="1" value="1">
+                <input id="address" placeholder="收货地址" value="上海市徐汇区社区路 88 号">
+                <button id="submit-order">提交订单并模拟支付</button>
+            </div>
+            <pre id="order-result">等待下单...</pre>
+        </section>
+    </main>
+    <script src="/static/app.js"></script>
+</body>
+</html>
